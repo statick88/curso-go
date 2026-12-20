@@ -1,0 +1,279 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Curso de Go",
+    "section": "",
+    "text": "Go en la caja: de dos precios a un recibo\n¿Cuánto debe pagar alguien por dos artículos? En estas tres unidades escribirás un recibo, comprobarás una rebaja de centavo en centavo y aceptarás compras desde la terminal. Cada compra se calcula en el momento: no necesitas una cuenta ni una base de datos.\nEmpieza por preparar tu entorno. Si este es tu primer programa, sigue la ruta en orden. Si ya programas, intenta predecir cada salida sin mirar el código y pasa al laboratorio para contrastar tu explicación.\nPara revisar tus decisiones, compara tus resultados con los ejemplos y aplica la rúbrica manual de cada laboratorio. Las referencias comentadas distinguen las reglas de Go de las decisiones didácticas del curso.",
+    "crumbs": [
+      "Go en la caja: de dos precios a un recibo"
+    ]
+  },
+  {
+    "objectID": "index.html#go-en-la-caja-de-dos-precios-a-un-recibo",
+    "href": "index.html#go-en-la-caja-de-dos-precios-a-un-recibo",
+    "title": "Curso de Go",
+    "section": "",
+    "text": "Suma dos precios y emite un recibo con tres artículos.\nSepara el descuento de la impresión y prueba cuándo cambia la rebaja.\nRecibe argumentos desde la terminal y distingue una compra de un error de entrada.",
+    "crumbs": [
+      "Go en la caja: de dos precios a un recibo"
+    ]
+  },
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "1  Prepara tu primera ejecución",
+    "section": "",
+    "text": "1.1 Ruta local para Windows, macOS o Linux\nTu primera comprobación será leer Subtotal: 4500 centavos. Puedes empezar sin instalar nada: copia el programa de la unidad 1 en el Go Playground externo, reemplaza el ejemplo y selecciona Run. Para las pruebas con varios archivos y la terminal de la unidad 3, usa la ruta local.\nMás adelante ejecutarás go run ./u2 y, por separado, go run ./u3 4500 10. Cada carpeta contiene su propio programa; los números del último comando son argumentos de la compra. Solo necesitas un editor de texto para modificar los archivos.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Prepara tu primera ejecución</span>"
+    ]
+  },
+  {
+    "objectID": "setup.html#ruta-local-para-windows-macos-o-linux",
+    "href": "setup.html#ruta-local-para-windows-macos-o-linux",
+    "title": "1  Prepara tu primera ejecución",
+    "section": "",
+    "text": "Ejecuta go version en PowerShell o en una terminal. El módulo declara Go 1.22; usa esa versión o una posterior. Si no tienes Go, consulta la pestaña de tu sistema en la guía oficial de instalación. No necesitas complementos del editor ni cambiar la configuración global de Go para estos ejemplos.\nSi tienes Git, obtén el curso y entra en la carpeta del módulo:\ngit clone https://github.com/statick88/curso-go\ncd curso-go/ejemplos\nAlternativa sin Git: crea una carpeta ejemplos, guarda allí go.mod y crea las siguientes subcarpetas. Guarda cada archivo con el nombre indicado y abre la terminal dentro de ejemplos.\n\n\n\nSubcarpeta\nArchivos\n\n\n\n\nu1\nmain.go\n\n\nu2\nmain.go y main_test.go\n\n\nu3\nmain.go y main_test.go\n\n\n\nEjecuta go run ./u1. Si falta el módulo, comprueba que ves go.mod junto a la carpeta u1, no dentro de ella. Si el resultado coincide con la primera línea de esta página, continúa con la suma de dos precios.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Prepara tu primera ejecución</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/01-primeros-pasos.html",
+    "href": "lecciones/01-primeros-pasos.html",
+    "title": "2  Suma dos precios en centavos",
+    "section": "",
+    "text": "2.1 Predice, ejecuta e investiga\nResultado: emitirás una línea de recibo y explicarás de dónde sale cada parte. Necesitas el entorno preparado y el archivo inicial. No necesitas saber Go.\nUn cuaderno cuesta 1500 centavos y una mochila cuesta 3000. Antes de ejecutar go run ./u1 desde ejemplos, escribe la línea que esperas: incluye la etiqueta, los espacios y la unidad. ¿Verás los nombres de los artículos?\nSi acertaste el número pero no el texto, observa la última instrucción: solo imprime lo que recibe. Los nombres de las variables no forman parte del recibo.",
+    "crumbs": [
+      "Unidad 1 · Construir un recibo",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Suma dos precios en centavos</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/01-primeros-pasos.html#predice-ejecuta-e-investiga",
+    "href": "lecciones/01-primeros-pasos.html#predice-ejecuta-e-investiga",
+    "title": "2  Suma dos precios en centavos",
+    "section": "",
+    "text": "Subtotal: 4500 centavos",
+    "crumbs": [
+      "Unidad 1 · Construir un recibo",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Suma dos precios en centavos</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/01-primeros-pasos.html#sigue-el-recorrido-de-los-datos",
+    "href": "lecciones/01-primeros-pasos.html#sigue-el-recorrido-de-los-datos",
+    "title": "2  Suma dos precios en centavos",
+    "section": "2.2 Sigue el recorrido de los datos",
+    "text": "2.2 Sigue el recorrido de los datos\n\nEncontrar el inicio. package main identifica un paquete ejecutable; func main() indica dónde comienza el trabajo del programa. Las llaves delimitan las instrucciones que ejecutará.\nNombrar cantidades. Dentro de main, cuaderno := 1500 declara una variable y le da un valor entero. subtotal := cuaderno + mochila guarda la suma. Ambos precios ya están en centavos: no hay que convertir dólares ni añadir decimales.\nComunicar el resultado. import \"fmt\" permite usar el paquete de formato. fmt.Println(\"Subtotal:\", subtotal, \"centavos\") escribe sus tres argumentos con espacios y termina la línea. El texto lleva comillas; subtotal no, porque se necesita su valor.",
+    "crumbs": [
+      "Unidad 1 · Construir un recibo",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Suma dos precios en centavos</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/01-primeros-pasos.html#cambia-un-dato-no-la-respuesta",
+    "href": "lecciones/01-primeros-pasos.html#cambia-un-dato-no-la-respuesta",
+    "title": "2  Suma dos precios en centavos",
+    "section": "2.3 Cambia un dato, no la respuesta",
+    "text": "2.3 Cambia un dato, no la respuesta\nEn tu copia, cambia únicamente cuaderno := 1500 por cuaderno := 1750. Predice el nuevo subtotal y ejecuta otra vez: debe decir Subtotal: 4750 centavos. Si aún ves 4500, guarda el archivo y confirma que ejecutas el programa en la misma carpeta que editaste.\nRecupera una compilación fallida. Si en la llamada a Println escribes subTotal, Go distingue esa mayúscula. Un diagnóstico de esa edición en el ejemplo original es u1/main.go:9:27: undefined: subTotal. No se imprimió un recibo: corrige el nombre para que coincida con la declaración y vuelve a ejecutar.\nTransfiere: sin tocar la impresión, prepara una compra de dos cuadernos de 875 centavos cada uno. ¿Qué dos valores debes sumar para obtener 1750? Después, parte de una copia original para el laboratorio del tercer artículo.",
+    "crumbs": [
+      "Unidad 1 · Construir un recibo",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Suma dos precios en centavos</span>"
+    ]
+  },
+  {
+    "objectID": "laboratorios/01-recibo.html",
+    "href": "laboratorios/01-recibo.html",
+    "title": "3  Laboratorio: incluye un tercer artículo",
+    "section": "",
+    "text": "3.1 Rúbrica manual: 20 puntos\nObjetivo: incorporar un lápiz al subtotal sin escribir el resultado a mano. Parte de main.go de la unidad 1. Desde ejemplos, ejecuta go run ./u1 y verifica la línea inicial: Subtotal: 4500 centavos.\nConserva el cuaderno de 1500 y la mochila de 3000. Agrega una variable para el lápiz. Antes de ejecutar, anota las dos predicciones:\nTodavía no necesitas pruebas escritas en Go. Guarda, ejecuta y compara la línea completa en cada compra. Anota tanto lo esperado como lo observado: comprobar solo que el programa compiló no verifica la suma.",
+    "crumbs": [
+      "Unidad 1 · Construir un recibo",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio: incluye un tercer artículo</span>"
+    ]
+  },
+  {
+    "objectID": "laboratorios/01-recibo.html#rúbrica-manual-20-puntos",
+    "href": "laboratorios/01-recibo.html#rúbrica-manual-20-puntos",
+    "title": "3  Laboratorio: incluye un tercer artículo",
+    "section": "",
+    "text": "Comportamiento (8): asigna 4 por cada línea esperada que aparezca con su entrada.\nVerificación (6): asigna 3 por cada comparación anotada con entrada, predicción y observación.\nExplicación (4): asigna 2 por identificar dónde se suma y 2 por explicar por qué no cambia la impresión.\nClaridad (2): asigna 1 por un nombre reconocible y 1 por mantener visible la unidad monetaria.",
+    "crumbs": [
+      "Unidad 1 · Construir un recibo",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio: incluye un tercer artículo</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/02-funciones.html",
+    "href": "lecciones/02-funciones.html",
+    "title": "4  Calcula y comprueba una rebaja",
+    "section": "",
+    "text": "4.1 Predice, ejecuta e investiga\nResultado: separarás la regla de cobro de la impresión y comprobarás ambas decisiones con una tabla. Necesitas saber sumar centavos y ejecutar un paquete desde ejemplos; consulta la primera lección si aún confundes el nombre de una variable con su valor.\nSi se rebaja el 10 % de 4500 centavos, ¿la caja imprime el ahorro o el valor por pagar? Ejecuta go run ./u2: la salida es Total: 4050 centavos. Ahora ejecuta go test ./u2 -v y busca fracción_de_centavo: ¿qué otra compra comprueba sin imprimir un recibo?",
+    "crumbs": [
+      "Unidad 2 · Comprobar un descuento",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Calcula y comprueba una rebaja</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/02-funciones.html#sigue-una-decisión-de-la-caja",
+    "href": "lecciones/02-funciones.html#sigue-una-decisión-de-la-caja",
+    "title": "4  Calcula y comprueba una rebaja",
+    "section": "4.2 Sigue una decisión de la caja",
+    "text": "4.2 Sigue una decisión de la caja\n\nRecibir los datos. En main.go, func total(subtotal int, aplicar bool) int recibe un entero no negativo y una decisión (true o false); el último int indica qué tipo de valor devuelve. Es una función pura: no imprime ni cambia otros datos y, con los mismos argumentos, devuelve el mismo resultado.\nCalcular la rebaja. Si aplicar es verdadero, return subtotal - subtotal/10 termina la función. Con enteros no negativos, la división descarta la fracción de la rebaja: para 19, el ahorro es 1 y se pagan 18. Calcular primero el 90 % y truncarlo daría 17: es una regla distinta. Si aplicar es falso, la función devuelve el subtotal sin cambios.\nContrastar casos. En main_test.go, cada fila contiene nombre, subtotal, decisión y total esperado. for ... range visita cada fila; t.Run identifica el caso y t.Errorf informa si lo obtenido no coincide. main se ocupa de presentar el resultado; la prueba llama directamente a total.",
+    "crumbs": [
+      "Unidad 2 · Comprobar un descuento",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Calcula y comprueba una rebaja</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/02-funciones.html#modifica-y-transfiere",
+    "href": "lecciones/02-funciones.html#modifica-y-transfiere",
+    "title": "4  Calcula y comprueba una rebaja",
+    "section": "4.3 Modifica y transfiere",
+    "text": "4.3 Modifica y transfiere\nCambia solo la llamada de main a total(4500, false). Comprueba que go run ./u2 escribe Total: 4500 centavos y que go test ./u2 sigue pasando: cambió la compra de muestra, no la regla.\nInténtalo sin guía: para dos compras de 99 y 100 centavos con rebaja, anota por separado ahorro y total. ¿Por qué ambas terminan costando lo mismo? Comprueba tu predicción con dos filas adicionales.\nSi falla una fila, lee el nombre y compara el resultado con una cuenta a mano antes de editar la expectativa. Si Go no encuentra pruebas, verifica que el archivo termine en _test.go y esté junto al programa. Practica con otros límites en el laboratorio de pruebas.",
+    "crumbs": [
+      "Unidad 2 · Comprobar un descuento",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Calcula y comprueba una rebaja</span>"
+    ]
+  },
+  {
+    "objectID": "laboratorios/02-pruebas.html",
+    "href": "laboratorios/02-pruebas.html",
+    "title": "5  Laboratorio: encuentra el salto de la rebaja",
+    "section": "",
+    "text": "5.1 Rúbrica manual: 20 puntos\nObjetivo: diseñar pruebas que distingan una rebaja truncada de un total truncado. Parte del programa y de su tabla de pruebas. Desde ejemplos, ejecuta go run ./u2: debe imprimir Total: 4050 centavos. Ejecuta también go test ./u2 -v para ver los casos iniciales.\nUna tienda quiere saber qué pasa justo antes de que la rebaja pase de 1 a 2 centavos. Agrega tres filas a la tabla existente, sin cambiar la función. Usa estos valores para comprobar los retornos, no como texto impreso por la prueba:\nEjecuta go test ./u2 -v -count=1. Cada fila nueva debe mostrar PASS. Como control, cambia en la primera fila nueva la expectativa de 17 a 16: identifica qué caso indica FAIL, explica la diferencia y restaura 17 antes de terminar.",
+    "crumbs": [
+      "Unidad 2 · Comprobar un descuento",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Laboratorio: encuentra el salto de la rebaja</span>"
+    ]
+  },
+  {
+    "objectID": "laboratorios/02-pruebas.html#rúbrica-manual-20-puntos",
+    "href": "laboratorios/02-pruebas.html#rúbrica-manual-20-puntos",
+    "title": "5  Laboratorio: encuentra el salto de la rebaja",
+    "section": "",
+    "text": "Comportamiento (8): asigna 3 por cada total correcto con rebaja y 2 por el caso sin rebaja.\nVerificación (6): asigna 2 por observar los tres casos, 2 por identificar el fallo provocado y 2 por repetir la prueba tras restaurarla.\nExplicación (4): asigna 2 por justificar el truncamiento y 2 por explicar el control sin rebaja.\nClaridad (2): asigna 1 por nombres que distingan los casos y 1 por separar en tus notas el ahorro del pago.",
+    "crumbs": [
+      "Unidad 2 · Comprobar un descuento",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Laboratorio: encuentra el salto de la rebaja</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/03-cli.html",
+    "href": "lecciones/03-cli.html",
+    "title": "6  Atiende una compra desde la terminal",
+    "section": "",
+    "text": "6.1 Predice, ejecuta e investiga\nResultado: cobrarás sin editar el código y distinguirás un recibo de un diagnóstico. Necesitas la ruta local, una terminal abierta en ejemplos y la regla de rebaja.\nAntes de probar go run ./u3 19 10, decide qué número representa el ahorro. La salida es Total: 18 centavos. Reemplaza 19 por café: ¿por qué sería un error mostrar un total de cero?",
+    "crumbs": [
+      "Unidad 3 · Leer entradas de la terminal",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Atiende una compra desde la terminal</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/03-cli.html#contrato-del-programa",
+    "href": "lecciones/03-cli.html#contrato-del-programa",
+    "title": "6  Atiende una compra desde la terminal",
+    "section": "6.2 Contrato del programa",
+    "text": "6.2 Contrato del programa\nrecibo CENTAVOS DESCUENTO requiere exactamente dos argumentos. El primero es un entero decimal de 0 a 2147483647; el segundo debe ser el texto 0 o 10. Solo se trunca la rebaja, como en la unidad anterior. Cada ejecución es una compra independiente.\n\n\n\n\n\n\n\n\nEntrada\nCanal y línea\nCódigo del programa\n\n\n\n\n4500 10\nsalida: Total: 4050 centavos\n0\n\n\nFalta o sobra un argumento\nerror: Uso: recibo CENTAVOS DESCUENTO\n2\n\n\nMonto no entero o fuera de rango\nerror: Los centavos deben ser un entero entre 0 y 2147483647.\n2\n\n\nDescuento distinto de 0 y 10\nerror: El descuento debe ser 0 o 10.\n2\n\n\n\nEl otro canal queda vacío. go run es un intermediario: ante un rechazo, también puede mostrar exit status 2. Para observar el código del programa directamente, compila con go build -o recibo.exe ./u3. En macOS/Linux usa ./recibo.exe 19 10 y luego echo $?; en PowerShell usa .\\recibo.exe 19 10 y luego $LASTEXITCODE.",
+    "crumbs": [
+      "Unidad 3 · Leer entradas de la terminal",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Atiende una compra desde la terminal</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/03-cli.html#sigue-la-entrada-en-el-código",
+    "href": "lecciones/03-cli.html#sigue-la-entrada-en-el-código",
+    "title": "6  Atiende una compra desde la terminal",
+    "section": "6.3 Sigue la entrada en el código",
+    "text": "6.3 Sigue la entrada en el código\n\nContar antes de leer. En main.go, os.Args[1:] omite el nombre del ejecutable. compra comprueba la cantidad antes de consultar args[0] o args[1].\nConvertir antes de cobrar. strconv.ParseInt(args[0], 10, 32) interpreta texto decimal con rango de entero de 32 bits y devuelve valor y error. Si hay error o el valor es negativo, errors.New crea el diagnóstico. Para la tasa basta comparar textos: 010 no está en el contrato.\nElegir un canal. Si los datos son válidos, total calcula y main imprime. Si err != nil, fmt.Fprintln(os.Stderr, err) escribe en el canal de error y os.Exit(2) termina sin recibo.",
+    "crumbs": [
+      "Unidad 3 · Leer entradas de la terminal",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Atiende una compra desde la terminal</span>"
+    ]
+  },
+  {
+    "objectID": "lecciones/03-cli.html#cambia-la-compra-conserva-la-regla",
+    "href": "lecciones/03-cli.html#cambia-la-compra-conserva-la-regla",
+    "title": "6  Atiende una compra desde la terminal",
+    "section": "6.4 Cambia la compra, conserva la regla",
+    "text": "6.4 Cambia la compra, conserva la regla\nRepite la compra de 19 centavos con descuento 0; comprueba que se pagan 19, no 18. Después intenta go run ./u3 19: si aparece el aviso de uso, agrega el segundo argumento; no cambies la función de cálculo.\nTransfiere: alguien ingresa 2.50 10 para comprar en dólares. Explica por qué se rechaza y escribe una invocación equivalente en centavos. Usa el laboratorio de entradas para comprobar los límites desde fuera del programa.",
+    "crumbs": [
+      "Unidad 3 · Leer entradas de la terminal",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Atiende una compra desde la terminal</span>"
+    ]
+  },
+  {
+    "objectID": "laboratorios/03-entradas.html",
+    "href": "laboratorios/03-entradas.html",
+    "title": "7  Laboratorio: acepta o rechaza la compra",
+    "section": "",
+    "text": "7.1 Rúbrica manual: 20 puntos\nObjetivo: comprobar el contrato desde la terminal, sin editar el programa. Usa main.go y las pruebas del ejecutable. Desde ejemplos, ejecuta go run ./u3 4500 10: debe aparecer Total: 4050 centavos.\nEl contrato es recibo CENTAVOS DESCUENTO: exactamente dos argumentos, monto decimal entero entre 0 y 2147483647 y descuento escrito como 0 o 10. Una compra válida produce una línea de salida y código 0. Un rechazo produce una línea de error y código 2, nunca un recibo. El otro canal queda vacío en ambos casos.\nCompila con go build -o recibo.exe ./u3. Usa ./recibo.exe en macOS/Linux o .\\recibo.exe en PowerShell seguido de los argumentos de cada fila. Antes de cada ejecución, predice el canal; después comprueba el código con echo $? o $LASTEXITCODE, respectivamente.\nEn tu registro, separa los argumentos, el canal, el mensaje y el código. Propón además una compra que cobre el subtotal completo. ¿Qué única entrada cambiarías en la primera fila?",
+    "crumbs": [
+      "Unidad 3 · Leer entradas de la terminal",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Laboratorio: acepta o rechaza la compra</span>"
+    ]
+  },
+  {
+    "objectID": "laboratorios/03-entradas.html#rúbrica-manual-20-puntos",
+    "href": "laboratorios/03-entradas.html#rúbrica-manual-20-puntos",
+    "title": "7  Laboratorio: acepta o rechaza la compra",
+    "section": "",
+    "text": "Comportamiento (8): asigna 2 por reconocer el cobro correcto y 2 por distinguir cada familia de rechazo (cantidad, monto y descuento).\nVerificación (6): asigna 1 por cada una de las seis ejecuciones de la tabla registrada con sus tres señales.\nExplicación (4): asigna 2 por justificar el orden de validación y 2 por distinguir rechazo de compra válida sin rebaja.\nClaridad (2): asigna 1 por separar los canales en el registro y 1 por expresar importes en centavos.",
+    "crumbs": [
+      "Unidad 3 · Leer entradas de la terminal",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Laboratorio: acepta o rechaza la compra</span>"
+    ]
+  },
+  {
+    "objectID": "referencias.html",
+    "href": "referencias.html",
+    "title": "8  Referencias comentadas",
+    "section": "",
+    "text": "8.1 Para resolver dudas sobre Go",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Referencias comentadas</span>"
+    ]
+  },
+  {
+    "objectID": "referencias.html#para-resolver-dudas-sobre-go",
+    "href": "referencias.html#para-resolver-dudas-sobre-go",
+    "title": "8  Referencias comentadas",
+    "section": "",
+    "text": "Especificación de Go: operadores aritméticos. Es la autoridad técnica para explicar por qué la división de enteros descarta la parte fraccionaria.\nDocumentación de strconv.ParseInt. Consulta la base, el tamaño y las condiciones de error antes de fijar el rango de una entrada.\nPaquete testing. Describe cómo se descubren las funciones de prueba y cómo se ejecutan los casos con Run.\nAprendeGo. Referente de divulgación en español para explorar otros temas de Go. Los recibos y ejercicios de este piloto son originales; para comprobar una regla del lenguaje, consulta la especificación.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Referencias comentadas</span>"
+    ]
+  },
+  {
+    "objectID": "referencias.html#para-entender-cómo-se-practica",
+    "href": "referencias.html#para-entender-cómo-se-practica",
+    "title": "8  Referencias comentadas",
+    "section": "8.2 Para entender cómo se practica",
+    "text": "8.2 Para entender cómo se practica\n\nSentance, Waite y Kallia: PRIMM. Su secuencia de predecir, ejecutar, investigar, modificar y crear orienta el paso de leer un programa a cambiarlo.\nEstudio sobre ejemplos resueltos con submetas en programación inicial. Inspira los rótulos que separan tareas como validar, calcular e imprimir. Los resultados de un curso introductorio no se trasladan sin más al estudio independiente.\nRoediger y Karpicke: recuperación de información. Motiva intentar una predicción antes de consultar la solución. Sus tareas de memoria no equivalen a depurar un recibo en Go.\nWCAG 2.2. Referencia normativa de accesibilidad para revisar, entre otros aspectos, teclado, contraste y nombres de enlaces; citarla no certifica el sitio.\n\nEstas fuentes orientan el diseño. Sus resultados en otros contextos no miden el aprendizaje de quienes siguen este piloto.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Referencias comentadas</span>"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Acerca del curso",
+    "section": "",
+    "text": "Cómo aprovechar los laboratorios\nDiego Saavedra propone un recorrido para quienes aprenden Go: resolver una compra pequeña y explicar cómo comprobar el resultado. Trabajar con el mismo recibo permite cambiar una decisión por vez, sin tener que aprender otro problema en cada unidad.\nAntes de ejecutar el ejemplo en tu equipo, anota qué esperas obtener. Compara tu predicción con la salida y explica cualquier diferencia. En el laboratorio, revisa tu trabajo con la rúbrica de 20 puntos antes de consultar la solución. En PDF y EPUB puedes leer el desarrollo completo sin desplegar controles.\nLas referencias permiten contrastar lo aprendido con fuentes externas. Las condiciones de uso del material original constan en la licencia educativa.",
+    "crumbs": [
+      "Acerca del curso"
+    ]
+  },
+  {
+    "objectID": "license.html",
+    "href": "license.html",
+    "title": "Licencia educativa",
+    "section": "",
+    "text": "Diego Saavedra es el titular de los derechos sobre el material original de este curso.\nUso permitido. Puedes leer y utilizar el material con fines educativos o personales en tu hogar o en el aula. Puedes modificar los ejemplos de código para aprender y practicar. Conserva la atribución a Diego Saavedra; no presentes el material como propio.\nCuándo solicitar permiso. Antes de redistribuir el material, utilizarlo con fines comerciales o compartirlo fuera del hogar o del aula, solicita autorización a dsaavedra88@gmail.com.\nFuentes externas. La documentación de Go, AprendeGo y los demás recursos enlazados conservan sus propias licencias. Esta autorización no se extiende a esos materiales.",
+    "crumbs": [
+      "Licencia educativa"
+    ]
+  }
+]
