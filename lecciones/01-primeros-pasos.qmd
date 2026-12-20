@@ -1,0 +1,27 @@
+# Suma dos precios en centavos
+
+**Resultado:** emitirás una línea de recibo y explicarás de dónde sale cada parte. Necesitas el [entorno preparado](../setup.qmd) y [el archivo inicial](../ejemplos/u1/main.go). No necesitas saber Go.
+
+## Predice, ejecuta e investiga
+
+Un cuaderno cuesta 1500 centavos y una mochila cuesta 3000. Antes de ejecutar `go run ./u1` desde `ejemplos`, escribe la línea que esperas: incluye la etiqueta, los espacios y la unidad. ¿Verás los nombres de los artículos?
+
+```text
+Subtotal: 4500 centavos
+```
+
+Si acertaste el número pero no el texto, observa la última instrucción: solo imprime lo que recibe. Los nombres de las variables no forman parte del recibo.
+
+## Sigue el recorrido de los datos
+
+1. **Encontrar el inicio.** `package main` identifica un paquete ejecutable; `func main()` indica dónde comienza el trabajo del programa. Las llaves delimitan las instrucciones que ejecutará.
+2. **Nombrar cantidades.** Dentro de `main`, `cuaderno := 1500` declara una variable y le da un valor entero. `subtotal := cuaderno + mochila` guarda la suma. Ambos precios ya están en centavos: no hay que convertir dólares ni añadir decimales.
+3. **Comunicar el resultado.** `import "fmt"` permite usar el paquete de formato. `fmt.Println("Subtotal:", subtotal, "centavos")` escribe sus tres argumentos con espacios y termina la línea. El texto lleva comillas; `subtotal` no, porque se necesita su valor.
+
+## Cambia un dato, no la respuesta
+
+En tu copia, cambia únicamente `cuaderno := 1500` por `cuaderno := 1750`. Predice el nuevo subtotal y ejecuta otra vez: debe decir `Subtotal: 4750 centavos`. Si aún ves 4500, guarda el archivo y confirma que ejecutas el programa en la misma carpeta que editaste.
+
+**Recupera una compilación fallida.** Si en la llamada a `Println` escribes `subTotal`, Go distingue esa mayúscula. Un diagnóstico de esa edición en el ejemplo original es `u1/main.go:9:27: undefined: subTotal`. No se imprimió un recibo: corrige el nombre para que coincida con la declaración y vuelve a ejecutar.
+
+**Transfiere:** sin tocar la impresión, prepara una compra de dos cuadernos de 875 centavos cada uno. ¿Qué dos valores debes sumar para obtener 1750? Después, parte de una copia original para el [laboratorio del tercer artículo](../laboratorios/01-recibo.qmd).

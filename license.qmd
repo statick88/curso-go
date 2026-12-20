@@ -1,0 +1,9 @@
+# Licencia educativa {.unnumbered}
+
+Diego Saavedra es el titular de los derechos sobre el material original de este curso.
+
+**Uso permitido.** Puedes leer y utilizar el material con fines educativos o personales en tu hogar o en el aula. Puedes modificar los ejemplos de código para aprender y practicar. Conserva la atribución a Diego Saavedra; no presentes el material como propio.
+
+**Cuándo solicitar permiso.** Antes de redistribuir el material, utilizarlo con fines comerciales o compartirlo fuera del hogar o del aula, solicita autorización a [dsaavedra88@gmail.com](mailto:dsaavedra88@gmail.com).
+
+**Fuentes externas.** La documentación de Go, AprendeGo y los demás recursos enlazados conservan sus propias licencias. Esta autorización no se extiende a esos materiales.

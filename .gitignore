@@ -1,0 +1,15 @@
+.atl/
+.tools/
+.quarto/
+.playwright-cli/
+__pycache__/
+*.py[cod]
+*~
+*.swp
+*.swo
+.DS_Store
+.vscode/
+.idea/
+
+/.quarto/
+**/*.quarto_ipynb

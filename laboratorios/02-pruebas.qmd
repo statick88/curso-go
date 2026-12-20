@@ -1,0 +1,46 @@
+# Laboratorio: encuentra el salto de la rebaja
+
+**Objetivo:** diseñar pruebas que distingan una rebaja truncada de un total truncado. Parte del [programa](../ejemplos/u2/main.go) y de su [tabla de pruebas](../ejemplos/u2/main_test.go). Desde `ejemplos`, ejecuta `go run ./u2`: debe imprimir `Total: 4050 centavos`. Ejecuta también `go test ./u2 -v` para ver los casos iniciales.
+
+Una tienda quiere saber qué pasa justo antes de que la rebaja pase de 1 a 2 centavos. Agrega tres filas a la tabla existente, sin cambiar la función. Usa estos valores para comprobar los retornos, no como texto impreso por la prueba:
+
+| Subtotal | ¿Aplica? | Total esperado |
+|---:|:---:|---:|
+| 18 | sí | 17 |
+| 20 | sí | 18 |
+| 20 | no | 20 |
+
+Ejecuta `go test ./u2 -v -count=1`. Cada fila nueva debe mostrar `PASS`. Como control, cambia en la primera fila nueva la expectativa de 17 a 16: identifica qué caso indica `FAIL`, explica la diferencia y restaura 17 antes de terminar.
+
+<details>
+<summary>
+Pista: separa ahorro y pago
+</summary>
+
+Calcula primero cuántos grupos completos de diez centavos contiene el subtotal. Eso da el ahorro si aplica la rebaja; la función devuelve lo que queda.
+
+</details>
+
+<details>
+<summary>
+Solución razonada: prueba ambas decisiones
+</summary>
+
+Dentro de la lista `casos`, después de la última fila, agrega:
+
+```go
+{"antes del segundo centavo", 18, true, 17},
+{"segundo centavo", 20, true, 18},
+{"sin rebaja en el límite", 20, false, 20},
+```
+
+Con 18 se descuenta 1, no 2; por eso esperar 16 provoca un fallo. Con 20 se descuentan 2. Mantener ese mismo monto y desactivar la rebaja aísla la decisión: ahora se pagan los 20 completos.
+
+</details>
+
+## Rúbrica manual: 20 puntos
+
+- Comportamiento (8): asigna 3 por cada total correcto con rebaja y 2 por el caso sin rebaja.
+- Verificación (6): asigna 2 por observar los tres casos, 2 por identificar el fallo provocado y 2 por repetir la prueba tras restaurarla.
+- Explicación (4): asigna 2 por justificar el truncamiento y 2 por explicar el control sin rebaja.
+- Claridad (2): asigna 1 por nombres que distingan los casos y 1 por separar en tus notas el ahorro del pago.

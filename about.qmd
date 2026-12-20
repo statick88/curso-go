@@ -1,0 +1,9 @@
+# Acerca del curso {.unnumbered}
+
+Diego Saavedra propone un recorrido para quienes aprenden Go: resolver una compra pequeña y explicar cómo comprobar el resultado. Trabajar con el mismo recibo permite cambiar una decisión por vez, sin tener que aprender otro problema en cada unidad.
+
+## Cómo aprovechar los laboratorios
+
+Antes de ejecutar el ejemplo en tu equipo, anota qué esperas obtener. Compara tu predicción con la salida y explica cualquier diferencia. En el laboratorio, revisa tu trabajo con la rúbrica de 20 puntos antes de consultar la solución. En PDF y EPUB puedes leer el desarrollo completo sin desplegar controles.
+
+Las [referencias](referencias.qmd) permiten contrastar lo aprendido con fuentes externas. Las condiciones de uso del material original constan en la [licencia educativa](license.qmd).

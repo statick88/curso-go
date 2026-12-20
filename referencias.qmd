@@ -1,0 +1,17 @@
+# Referencias comentadas
+
+## Para resolver dudas sobre Go
+
+- [Especificación de Go: operadores aritméticos](https://go.dev/ref/spec#Arithmetic_operators). Es la autoridad técnica para explicar por qué la división de enteros descarta la parte fraccionaria.
+- [Documentación de `strconv.ParseInt`](https://pkg.go.dev/strconv#ParseInt). Consulta la base, el tamaño y las condiciones de error antes de fijar el rango de una entrada.
+- [Paquete `testing`](https://pkg.go.dev/testing). Describe cómo se descubren las funciones de prueba y cómo se ejecutan los casos con `Run`.
+- [AprendeGo](https://aprendego.dev/). Referente de divulgación en español para explorar otros temas de Go. Los recibos y ejercicios de este piloto son originales; para comprobar una regla del lenguaje, consulta la especificación.
+
+## Para entender cómo se practica
+
+- [Sentance, Waite y Kallia: PRIMM](https://suesentance.net/wp-content/uploads/2020/02/teaching_computer_programming_with_primm__a_sociocultural_perspective_author_copy.pdf). Su secuencia de predecir, ejecutar, investigar, modificar y crear orienta el paso de leer un programa a cambiarlo.
+- [Estudio sobre ejemplos resueltos con submetas en programación inicial](https://link.springer.com/article/10.1186/s40594-020-00222-7). Inspira los rótulos que separan tareas como validar, calcular e imprimir. Los resultados de un curso introductorio no se trasladan sin más al estudio independiente.
+- [Roediger y Karpicke: recuperación de información](https://pubmed.ncbi.nlm.nih.gov/16507066/). Motiva intentar una predicción antes de consultar la solución. Sus tareas de memoria no equivalen a depurar un recibo en Go.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Referencia normativa de accesibilidad para revisar, entre otros aspectos, teclado, contraste y nombres de enlaces; citarla no certifica el sitio.
+
+Estas fuentes orientan el diseño. Sus resultados en otros contextos no miden el aprendizaje de quienes siguen este piloto.

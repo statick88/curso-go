@@ -1,0 +1,32 @@
+# Atiende una compra desde la terminal
+
+**Resultado:** cobrarás sin editar el código y distinguirás un recibo de un diagnóstico. Necesitas la [ruta local](../setup.qmd), una terminal abierta en `ejemplos` y la [regla de rebaja](02-funciones.qmd).
+
+## Predice, ejecuta e investiga
+
+Antes de probar `go run ./u3 19 10`, decide qué número representa el ahorro. La salida es `Total: 18 centavos`. Reemplaza `19` por `café`: ¿por qué sería un error mostrar un total de cero?
+
+## Contrato del programa
+
+`recibo CENTAVOS DESCUENTO` requiere exactamente dos argumentos. El primero es un entero decimal de 0 a 2147483647; el segundo debe ser el texto `0` o `10`. Solo se trunca la rebaja, como en la unidad anterior. Cada ejecución es una compra independiente.
+
+| Entrada | Canal y línea | Código del programa |
+|---|---|---:|
+| `4500 10` | salida: `Total: 4050 centavos` | 0 |
+| Falta o sobra un argumento | error: `Uso: recibo CENTAVOS DESCUENTO` | 2 |
+| Monto no entero o fuera de rango | error: `Los centavos deben ser un entero entre 0 y 2147483647.` | 2 |
+| Descuento distinto de `0` y `10` | error: `El descuento debe ser 0 o 10.` | 2 |
+
+El otro canal queda vacío. `go run` es un intermediario: ante un rechazo, también puede mostrar `exit status 2`. Para observar el código del programa directamente, compila con `go build -o recibo.exe ./u3`. En macOS/Linux usa `./recibo.exe 19 10` y luego `echo $?`; en PowerShell usa `.\recibo.exe 19 10` y luego `$LASTEXITCODE`.
+
+## Sigue la entrada en el código
+
+1. **Contar antes de leer.** En [main.go](../ejemplos/u3/main.go), `os.Args[1:]` omite el nombre del ejecutable. `compra` comprueba la cantidad antes de consultar `args[0]` o `args[1]`.
+2. **Convertir antes de cobrar.** `strconv.ParseInt(args[0], 10, 32)` interpreta texto decimal con rango de entero de 32 bits y devuelve valor y error. Si hay error o el valor es negativo, `errors.New` crea el diagnóstico. Para la tasa basta comparar textos: `010` no está en el contrato.
+3. **Elegir un canal.** Si los datos son válidos, `total` calcula y `main` imprime. Si `err != nil`, `fmt.Fprintln(os.Stderr, err)` escribe en el canal de error y `os.Exit(2)` termina sin recibo.
+
+## Cambia la compra, conserva la regla
+
+Repite la compra de 19 centavos con descuento `0`; comprueba que se pagan 19, no 18. Después intenta `go run ./u3 19`: si aparece el aviso de uso, agrega el segundo argumento; no cambies la función de cálculo.
+
+**Transfiere:** alguien ingresa `2.50 10` para comprar en dólares. Explica por qué se rechaza y escribe una invocación equivalente en centavos. Usa el [laboratorio de entradas](../laboratorios/03-entradas.qmd) para comprobar los límites desde fuera del programa.

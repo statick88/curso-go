@@ -1,0 +1,25 @@
+# Prepara tu primera ejecución
+
+Tu primera comprobación será leer `Subtotal: 4500 centavos`. Puedes empezar sin instalar nada: copia [el programa de la unidad 1](ejemplos/u1/main.go) en el [Go Playground externo](https://go.dev/play/), reemplaza el ejemplo y selecciona **Run**. Para las pruebas con varios archivos y la terminal de la unidad 3, usa la ruta local.
+
+## Ruta local para Windows, macOS o Linux
+
+1. Ejecuta `go version` en PowerShell o en una terminal. El módulo declara Go 1.22; usa esa versión o una posterior. Si no tienes Go, consulta la pestaña de tu sistema en la [guía oficial de instalación](https://go.dev/doc/install). No necesitas complementos del editor ni cambiar la configuración global de Go para estos ejemplos.
+2. Si tienes Git, obtén el curso y entra en la carpeta del módulo:
+
+   ```sh
+   git clone https://github.com/statick88/curso-go
+   cd curso-go/ejemplos
+   ```
+
+   **Alternativa sin Git:** crea una carpeta `ejemplos`, guarda allí [go.mod](ejemplos/go.mod) y crea las siguientes subcarpetas. Guarda cada archivo con el nombre indicado y abre la terminal dentro de `ejemplos`.
+
+   | Subcarpeta | Archivos |
+   |---|---|
+   | `u1` | [main.go](ejemplos/u1/main.go) |
+   | `u2` | [main.go](ejemplos/u2/main.go) y [main_test.go](ejemplos/u2/main_test.go) |
+   | `u3` | [main.go](ejemplos/u3/main.go) y [main_test.go](ejemplos/u3/main_test.go) |
+
+3. Ejecuta `go run ./u1`. Si falta el módulo, comprueba que ves `go.mod` junto a la carpeta `u1`, no dentro de ella. Si el resultado coincide con la primera línea de esta página, continúa con [la suma de dos precios](lecciones/01-primeros-pasos.qmd).
+
+Más adelante ejecutarás `go run ./u2` y, por separado, `go run ./u3 4500 10`. Cada carpeta contiene su propio programa; los números del último comando son argumentos de la compra. Solo necesitas un editor de texto para modificar los archivos.

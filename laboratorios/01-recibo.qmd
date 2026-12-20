@@ -1,0 +1,44 @@
+# Laboratorio: incluye un tercer artículo
+
+**Objetivo:** incorporar un lápiz al subtotal sin escribir el resultado a mano. Parte de [main.go de la unidad 1](../ejemplos/u1/main.go). Desde `ejemplos`, ejecuta `go run ./u1` y verifica la línea inicial: `Subtotal: 4500 centavos`.
+
+Conserva el cuaderno de 1500 y la mochila de 3000. Agrega una variable para el lápiz. Antes de ejecutar, anota las dos predicciones:
+
+| Precio del lápiz | Línea esperada |
+|---:|---|
+| 125 | `Subtotal: 4625 centavos` |
+| 0 | `Subtotal: 4500 centavos` |
+
+Todavía no necesitas pruebas escritas en Go. Guarda, ejecuta y compara la línea completa en cada compra. Anota tanto lo esperado como lo observado: comprobar solo que el programa compiló no verifica la suma.
+
+<details>
+<summary>
+Pista: sigue la cantidad que llega a la impresora
+</summary>
+
+Busca dónde se asigna `subtotal`. ¿Debería cambiar esa cuenta o el texto que indica la unidad?
+
+</details>
+
+<details>
+<summary>
+Solución razonada: conserva una sola suma
+</summary>
+
+Después de declarar `mochila`, reemplaza la declaración de `subtotal` por estas líneas:
+
+```go
+lapiz := 125
+subtotal := cuaderno + mochila + lapiz
+```
+
+La impresión sigue leyendo `subtotal`. La compra agrega 125 a 4500 y produce 4625; al cambiar solo `lapiz` a 0, no agrega nada y vuelve a 4500. Una respuesta fija de 4625 fallaría en la segunda ejecución.
+
+</details>
+
+## Rúbrica manual: 20 puntos
+
+- Comportamiento (8): asigna 4 por cada línea esperada que aparezca con su entrada.
+- Verificación (6): asigna 3 por cada comparación anotada con entrada, predicción y observación.
+- Explicación (4): asigna 2 por identificar dónde se suma y 2 por explicar por qué no cambia la impresión.
+- Claridad (2): asigna 1 por un nombre reconocible y 1 por mantener visible la unidad monetaria.

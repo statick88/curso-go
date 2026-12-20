@@ -1,0 +1,21 @@
+# Calcula y comprueba una rebaja
+
+**Resultado:** separarás la regla de cobro de la impresión y comprobarás ambas decisiones con una tabla. Necesitas saber sumar centavos y ejecutar un paquete desde `ejemplos`; consulta la [primera lección](01-primeros-pasos.qmd) si aún confundes el nombre de una variable con su valor.
+
+## Predice, ejecuta e investiga
+
+Si se rebaja el 10 % de 4500 centavos, ¿la caja imprime el ahorro o el valor por pagar? Ejecuta `go run ./u2`: la salida es `Total: 4050 centavos`. Ahora ejecuta `go test ./u2 -v` y busca `fracción_de_centavo`: ¿qué otra compra comprueba sin imprimir un recibo?
+
+## Sigue una decisión de la caja
+
+1. **Recibir los datos.** En [main.go](../ejemplos/u2/main.go), `func total(subtotal int, aplicar bool) int` recibe un entero no negativo y una decisión (`true` o `false`); el último `int` indica qué tipo de valor devuelve. Es una función pura: no imprime ni cambia otros datos y, con los mismos argumentos, devuelve el mismo resultado.
+2. **Calcular la rebaja.** Si `aplicar` es verdadero, `return subtotal - subtotal/10` termina la función. Con enteros no negativos, la división descarta la fracción **de la rebaja**: para 19, el ahorro es 1 y se pagan 18. Calcular primero el 90 % y truncarlo daría 17: es una regla distinta. Si `aplicar` es falso, la función devuelve el subtotal sin cambios.
+3. **Contrastar casos.** En [main_test.go](../ejemplos/u2/main_test.go), cada fila contiene nombre, subtotal, decisión y total esperado. `for ... range` visita cada fila; `t.Run` identifica el caso y `t.Errorf` informa si lo obtenido no coincide. `main` se ocupa de presentar el resultado; la prueba llama directamente a `total`.
+
+## Modifica y transfiere
+
+Cambia solo la llamada de `main` a `total(4500, false)`. Comprueba que `go run ./u2` escribe `Total: 4500 centavos` y que `go test ./u2` sigue pasando: cambió la compra de muestra, no la regla.
+
+**Inténtalo sin guía:** para dos compras de 99 y 100 centavos con rebaja, anota por separado ahorro y total. ¿Por qué ambas terminan costando lo mismo? Comprueba tu predicción con dos filas adicionales.
+
+**Si falla una fila**, lee el nombre y compara el resultado con una cuenta a mano antes de editar la expectativa. Si Go no encuentra pruebas, verifica que el archivo termine en `_test.go` y esté junto al programa. Practica con otros límites en el [laboratorio de pruebas](../laboratorios/02-pruebas.qmd).

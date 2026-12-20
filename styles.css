@@ -1,0 +1,65 @@
+.sidebar-logo {
+  width: 3.5rem;
+  height: auto;
+}
+
+main.content {
+  min-width: 0;
+  line-height: 1.65;
+}
+
+main h2 {
+  border-bottom: 1px dashed var(--curso-acento);
+  padding-bottom: 0.25em;
+}
+
+main details {
+  margin-block: 1.25rem;
+  padding-inline: 1rem;
+  background: var(--curso-papel);
+  border-inline-start: 0.25rem solid var(--curso-acento);
+}
+
+main details[open] {
+  padding-bottom: 0.75rem;
+}
+
+main summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: 0.65rem;
+  font-weight: 650;
+  color: var(--curso-acento);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--curso-acento) !important;
+  outline-offset: 2px;
+}
+
+main pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* El código en un párrafo puede partirse; los bloques conservan su formato. */
+main :not(pre) > code {
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within,
+  html {
+    scroll-behavior: auto !important;
+  }
+}

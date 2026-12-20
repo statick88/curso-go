@@ -1,0 +1,56 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - .nojekyll
+    - "ejemplos/**"
+
+lang: es-EC
+book:
+  title: "Curso de Go"
+  subtitle: "Del primer recibo a una herramienta de terminal"
+  author: Diego Saavedra
+  output-file: curso-go
+  site-url: https://statick88.github.io/curso-go/
+  repo-url: https://github.com/statick88/curso-go
+  repo-branch: main
+  downloads: [pdf, epub]
+  search: true
+  reader-mode: true
+  page-navigation: true
+  favicon: images/course-mark.svg
+  sidebar:
+    logo: images/course-mark.svg
+    logo-alt: "Recibo del curso de Go"
+  chapters:
+    - index.qmd
+    - setup.qmd
+    - part: "Unidad 1 · Construir un recibo"
+      chapters:
+        - lecciones/01-primeros-pasos.qmd
+        - laboratorios/01-recibo.qmd
+    - part: "Unidad 2 · Comprobar un descuento"
+      chapters:
+        - lecciones/02-funciones.qmd
+        - laboratorios/02-pruebas.qmd
+    - part: "Unidad 3 · Leer entradas de la terminal"
+      chapters:
+        - lecciones/03-cli.qmd
+        - laboratorios/03-entradas.qmd
+    - referencias.qmd
+    - about.qmd
+    - license.qmd
+
+filters:
+  - filters/portable-details.lua
+format:
+  html:
+    theme:
+      light: [cosmo, themes/light.scss]
+      dark: [solar, themes/dark.scss]
+    css: styles.css
+    toc: true
+    grid:
+      body-width: 760px
+  typst: default
+  epub: default

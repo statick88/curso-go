@@ -1,0 +1,43 @@
+# Laboratorio: acepta o rechaza la compra
+
+**Objetivo:** comprobar el contrato desde la terminal, sin editar el programa. Usa [main.go](../ejemplos/u3/main.go) y las [pruebas del ejecutable](../ejemplos/u3/main_test.go). Desde `ejemplos`, ejecuta `go run ./u3 4500 10`: debe aparecer `Total: 4050 centavos`.
+
+El contrato es `recibo CENTAVOS DESCUENTO`: exactamente dos argumentos, monto decimal entero entre 0 y 2147483647 y descuento escrito como `0` o `10`. Una compra válida produce una línea de salida y código 0. Un rechazo produce una línea de error y código 2, nunca un recibo. El otro canal queda vacío en ambos casos.
+
+Compila con `go build -o recibo.exe ./u3`. Usa `./recibo.exe` en macOS/Linux o `.\recibo.exe` en PowerShell seguido de los argumentos de cada fila. Antes de cada ejecución, predice el canal; después comprueba el código con `echo $?` o `$LASTEXITCODE`, respectivamente.
+
+| Argumentos | Línea esperada |
+|---|---|
+| `25 10` | `Total: 23 centavos` |
+| `25` o `25 10 1` | `Uso: recibo CENTAVOS DESCUENTO` |
+| `pan 10` o `-1 10` | `Los centavos deben ser un entero entre 0 y 2147483647.` |
+| `25 15` | `El descuento debe ser 0 o 10.` |
+
+En tu registro, separa los argumentos, el canal, el mensaje y el código. Propón además una compra que cobre el subtotal completo. ¿Qué única entrada cambiarías en la primera fila?
+
+<details>
+<summary>
+Pista: comprueba qué falla primero
+</summary>
+
+Cuenta los argumentos antes de interpretar el monto. Si hay dos, verifica el monto y luego la tasa. Un total de cero sería una compra válida, no un aviso de uso.
+
+</details>
+
+<details>
+<summary>
+Solución razonada: diferencia los canales
+</summary>
+
+`25 10` ahorra 2 centavos: escribe `Total: 23 centavos` en la salida y termina con 0. `25 0` escribe `Total: 25 centavos` con el mismo código. Las dos entradas con cantidad incorrecta se rechazan antes del cálculo; `pan` no se convierte en entero y `-1` está fuera del rango. El monto de `25 15` sí es válido, pero la tasa no. Los cinco rechazos envían el mensaje de la tabla al canal de error y terminan con 2.
+
+Para contrastar tu registro ejecuta `go test ./u3 -v -count=1`: la prueba compila el programa en una carpeta temporal y comprueba por separado la salida, el error y el código. No hace falta guardar compras para observar esas tres señales.
+
+</details>
+
+## Rúbrica manual: 20 puntos
+
+- Comportamiento (8): asigna 2 por reconocer el cobro correcto y 2 por distinguir cada familia de rechazo (cantidad, monto y descuento).
+- Verificación (6): asigna 1 por cada una de las seis ejecuciones de la tabla registrada con sus tres señales.
+- Explicación (4): asigna 2 por justificar el orden de validación y 2 por distinguir rechazo de compra válida sin rebaja.
+- Claridad (2): asigna 1 por separar los canales en el registro y 1 por expresar importes en centavos.

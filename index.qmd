@@ -1,0 +1,11 @@
+## Go en la caja: de dos precios a un recibo {.unnumbered}
+
+¿Cuánto debe pagar alguien por dos artículos? En estas tres unidades escribirás un recibo, comprobarás una rebaja de centavo en centavo y aceptarás compras desde la terminal. Cada compra se calcula en el momento: no necesitas una cuenta ni una base de datos.
+
+**[Empieza por preparar tu entorno](setup.qmd).** Si este es tu primer programa, sigue la ruta en orden. Si ya programas, intenta predecir cada salida sin mirar el código y pasa al laboratorio para contrastar tu explicación.
+
+1. [Suma dos precios](lecciones/01-primeros-pasos.qmd) y [emite un recibo con tres artículos](laboratorios/01-recibo.qmd).
+2. [Separa el descuento de la impresión](lecciones/02-funciones.qmd) y [prueba cuándo cambia la rebaja](laboratorios/02-pruebas.qmd).
+3. [Recibe argumentos desde la terminal](lecciones/03-cli.qmd) y [distingue una compra de un error de entrada](laboratorios/03-entradas.qmd).
+
+Para revisar tus decisiones, compara tus resultados con los ejemplos y aplica la rúbrica manual de cada laboratorio. Las [referencias comentadas](referencias.qmd) distinguen las reglas de Go de las decisiones didácticas del curso.
